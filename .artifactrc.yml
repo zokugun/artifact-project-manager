@@ -1,0 +1,22 @@
+$schema: https://raw.githubusercontent.com/zokugun/artifact/v0.12.0/schemas/v4/install.json
+artifacts:
+  "@daiyam/artifact-lang-js":
+    version: 0.14.4
+    requires:
+      - "20"
+  "@daiyam/artifact-lang-ts":
+    version: 0.10.5
+  "@daiyam/artifact-npm":
+    version: 0.8.10
+  "@daiyam/artifact-npm-ts":
+    version: 0.6.2
+  "@daiyam/artifact-npm-cli-ts":
+    version: 0.9.2
+  "@daiyam/artifact-npm-zokugun":
+    version: 0.3.3
+  "@daiyam/artifact-test-vitest-ts":
+    version: 0.5.8
+    features:
+      - test
+  "@daiyam/artifact-gh-issuehub":
+    version: 0.6.5

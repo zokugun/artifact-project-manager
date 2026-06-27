@@ -1,0 +1,92 @@
+{
+	"name": "@zokugun/artifact-project-manager",
+	"description": "",
+	"version": "0.0.0",
+	"author": {
+		"name": "Baptiste Augrain",
+		"email": "daiyam@zokugun.org"
+	},
+	"license": "MIT",
+	"homepage": "https://github.com/zokugun/artifact-project-manager",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/zokugun/artifact-project-manager.git"
+	},
+	"bugs": {
+		"url": "https://github.com/zokugun/artifact-project-manager/discussions/categories/issue-triage"
+	},
+	"engines": {
+		"node": ">=18.20"
+	},
+	"type": "module",
+	"bin": {
+		"artifact-project-manager": "bin/artifact-project-manager",
+		"apm": "bin/artifact-project-manager"
+	},
+	"main": "index.js",
+	"scripts": {
+		"audit:fix": "npm audit fix --min-release-age=0",
+		"build": "npm run clean && npm run compile:src",
+		"ci:lint": "zizmor .",
+		"ci:lint:fix": "zizmor . --fix=all",
+		"clean": "rimraf lib; rimraf .test",
+		"compile:src": "tsc -p src",
+		"compile:test": "tsc -p test",
+		"lint": "xo",
+		"lint:all": "npm audit && npm run lint:package && npm run ci:lint && npm run lint",
+		"lint:fix": "xo --fix",
+		"lint:package": "fixpack || true",
+		"prepack": "npm run build",
+		"prepare": "husky; npm run lint:package",
+		"release": "release-it",
+		"test": "vitest run --reporter tree",
+		"test:coverage": "vitest run --reporter tree --coverage --coverage.reporter text",
+		"test:ui": "vitest --ui --coverage",
+		"test:watch": "vitest",
+		"update:artifacts": "artifact update",
+		"update:ci": "PINACT_MIN_AGE=7 pinact run --update",
+		"update:deps": "taze --all",
+		"watch:build": "tsc-watch -p src --onSuccess 'npm run build'",
+		"watch:src": "tsc-watch -p src",
+		"watch:test": "tsc-watch -p test"
+	},
+	"dependencies": {
+		"@zokugun/cli-utils": "0.3.2",
+		"@zokugun/fs-extra-plus": "0.5.0",
+		"@zokugun/is-it-type": "^0.8.1",
+		"@zokugun/xtry": "0.11.6",
+		"execa": "9.6.1",
+		"yaml": "2.8.3"
+	},
+	"devDependencies": {
+		"@commitlint/cli": "20.5.3",
+		"@commitlint/config-conventional": "20.5.3",
+		"@types/node": "20.19.43",
+		"@vitest/coverage-v8": "4.1.8",
+		"@vitest/ui": "4.1.8",
+		"fixpack": "4.0.0",
+		"globby": "16.2.0",
+		"husky": "9.1.7",
+		"lint-staged": "16.4.0",
+		"release-it": "20.2.0",
+		"rimraf": "6.1.3",
+		"taze": "19.14.1",
+		"tsc-watch": "7.2.0",
+		"typescript": "5.9.3",
+		"vitest": "4.1.8",
+		"xo": "0.60.0"
+	},
+	"overrides": {
+		"@inquirer/core": {
+			"mute-stream": "3.0.0"
+		},
+		"release-it": {
+			"undici": "7.28.0"
+		}
+	},
+	"allowScripts": {
+		"@zokugun/cli-utils": true,
+		"fsevents": true
+	},
+	"keywords": []
+}
